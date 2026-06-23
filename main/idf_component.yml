@@ -14,7 +14,4 @@ dependencies:
   #   # `public` flag doesn't have an effect dependencies of the `main` component.
   #   # All dependencies of `main` are public by default.
   #   public: true
-  m5stack/m5unified: ^0.2.17
-  tinyusb:
-    path: src
-    git: https://github.com/hathach/tinyusb
+  espressif/esp_tinyusb: ^2.2.1

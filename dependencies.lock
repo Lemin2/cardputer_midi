@@ -1,38 +1,47 @@
 dependencies:
+  espressif/esp_tinyusb:
+    component_hash: 9a73a76a6bc17907f6e523342ff6b1e440023e8aac2c11f4691212106ec24e66
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.0'
+    - name: espressif/tinyusb
+      registry_url: https://components.espressif.com
+      require: public
+      version: '>=0.17.0~2'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    targets:
+    - esp32s2
+    - esp32s3
+    - esp32p4
+    - esp32h4
+    - esp32s31
+    version: 2.2.1
+  espressif/tinyusb:
+    component_hash: a40b7f67df6ac254a4afd96c6401cc56f2059ae747d6d7e66b568bca53ad0edc
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.0'
+    source:
+      registry_url: https://components.espressif.com
+      type: service
+    targets:
+    - esp32s2
+    - esp32s3
+    - esp32p4
+    - esp32h4
+    - esp32s31
+    version: 0.19.0~3
   idf:
     source:
       type: idf
     version: 6.0.1
-  m5stack/m5gfx:
-    component_hash: 96695547f4403f0864a637325b63b37276233999fcbdd5e485f4e71fd2210020
-    dependencies: []
-    source:
-      registry_url: https://components.espressif.com
-      type: service
-    version: 0.2.23
-  m5stack/m5unified:
-    component_hash: 363c05d034f103471dcbe76e5e0773ecc0fe263212930259867212341b1e48a4
-    dependencies:
-    - name: m5stack/m5gfx
-      registry_url: https://components.espressif.com
-      require: private
-      version: '>=0.2.22'
-    source:
-      registry_url: https://components.espressif.com/
-      type: service
-    version: 0.2.17
-  tinyusb:
-    component_hash: da09a75bbea8a0532403d40c6e7e751d98dda24f11255f3e6d613aeae592c8ad
-    dependencies: []
-    source:
-      git: https://github.com/hathach/tinyusb
-      path: src
-      type: git
-    version: 0afee06e98a56ab08f9bf01710d2dd0f329f705c
 direct_dependencies:
+- espressif/esp_tinyusb
 - idf
-- m5stack/m5unified
-- tinyusb
-manifest_hash: 6f87c0a6f6c40427f77af02fcef48f8bcbd16996218aa886721269c64bf5cf8f
-target: esp32c6
+manifest_hash: 1a9fa586b5ae3249a65abccc02c4c7fb13ae7feab222479dd98b726853ac270c
+target: esp32s3
 version: 3.0.0
