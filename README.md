@@ -26,6 +26,14 @@ This project now includes board initialization for **M5Stack Cardputer**:
 4. USB MIDI and PORT.A MIDI are bridged bidirectionally over UART MIDI (31250 baud, PORT.A TX=GPIO2, RX=GPIO1)
 5. Cardputer keys can play notes directly; hold `Fn` for channel, volume, program, reverb, chorus, vibrato, mute/solo, master volume, octave, transpose and panic controls
 
+### Module Architecture (C++)
+
+- `app_main.cpp`: application bootstrap and task wiring
+- `midi_engine.*`: MIDI engine and channel/control logic
+- `midi_ui.*`: keyboard mapping and on-screen status rendering
+- `cardputer_bsp.*`: board support package (LCD, keyboard matrix, UART MIDI)
+- `usb_midi_device.*`: TinyUSB MIDI device setup and I/O abstraction
+
 #### Key controls
 
 - `q/w`: previous/next channel
